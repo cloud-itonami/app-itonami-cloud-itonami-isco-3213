@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispensingTask } from './DispensingTask.js';
+import type { Isco3213SchemeEntry } from './Isco3213SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PharmacyInventoryItem {
+export namespace Isco3213Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentStock'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isControlledSubstance'
-    | 'lastCountedAt'
-    | 'productCode'
-    | 'productName'
-    | 'reorderLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly countingTask: $SingleLinkAccessor<DispensingTask>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3213SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace PharmacyInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentStock'
-     */
-    readonly currentStock: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace PharmacyInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsControlledSubstance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isControlledSubstance: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCountedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCountedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProductCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'RootCid'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReorderLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly reorderLevel: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PharmacyInventoryItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PharmacyInventoryItem, PharmacyInventoryItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3213Receipt, Isco3213Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacyInventoryItem.Props = keyof PharmacyInventoryItem.Props,
-  > = $Osdk.Instance<PharmacyInventoryItem, OPTIONS, K>;
+    K extends keyof Isco3213Receipt.Props = keyof Isco3213Receipt.Props,
+  > = $Osdk.Instance<Isco3213Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacyInventoryItem.Props = keyof PharmacyInventoryItem.Props,
+    K extends keyof Isco3213Receipt.Props = keyof Isco3213Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PharmacyInventoryItem extends $ObjectTypeDefinition {
+export interface Isco3213Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PharmacyInventoryItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3213Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PharmacyInventoryItem.ObjectSet;
-    props: PharmacyInventoryItem.Props;
-    linksType: PharmacyInventoryItem.Links;
-    strictProps: PharmacyInventoryItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PharmacyInventoryItem';
-    description: "A tracked pharmaceutical product in the practice's own inventory ledger, maintained independently of any closed SaaS.";
-    displayName: 'Pharmacy Inventory Item';
+    objectSet: Isco3213Receipt.ObjectSet;
+    props: Isco3213Receipt.Props;
+    linksType: Isco3213Receipt.Links;
+    strictProps: Isco3213Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3213Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3213.';
+    displayName: 'ISCO-3213 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PharmacyInventoryItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      countingTask: $ObjectMetadata.Link<DispensingTask, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3213SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface PharmacyInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentStock'
-       */
-      currentStock: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface PharmacyInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsControlledSubstance'
+       *   display name: 'OntologyVerificationState'
        */
-      isControlledSubstance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCountedAt'
+       *   display name: 'ReceiptId'
        */
-      lastCountedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      productCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'RootCid'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReorderLevel'
+       *   display name: 'SchemeEntryId'
        */
-      reorderLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PharmacyInventoryItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PharmacyInventoryItem';
+    rid: 'ri.Isco3213Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PharmacyInventoryItem = {
+export const Isco3213Receipt = {
   type: 'object',
-  apiName: 'PharmacyInventoryItem',
+  apiName: 'Isco3213Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PharmacyInventoryItem',
+    rid: 'ri.Isco3213Receipt',
   },
-} satisfies PharmacyInventoryItem & { internalDoNotUseMetadata: { rid: string } } as PharmacyInventoryItem;
+} satisfies Isco3213Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3213Receipt;
