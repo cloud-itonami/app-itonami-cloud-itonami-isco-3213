@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispensingTask } from './DispensingTask.js';
+import type { Isco3213ConceptNode } from './Isco3213ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PharmacistSupervisionRecord {
+export namespace Isco3213CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pharmacistId'
-    | 'signOffGranted'
-    | 'supervisedAt'
-    | 'supervisedTaskId'
-    | 'supervisionNotes'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supervisedTasks: DispensingTask.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3213ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace PharmacistSupervisionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace PharmacistSupervisionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PharmacistId'
+     *   display name: 'MappingRelation'
      */
-    readonly pharmacistId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignOffGranted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signOffGranted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupervisedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supervisedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupervisedTaskId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly supervisedTaskId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupervisionNotes'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supervisionNotes: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PharmacistSupervisionRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PharmacistSupervisionRecord, PharmacistSupervisionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3213CrosswalkEdge, Isco3213CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacistSupervisionRecord.Props = keyof PharmacistSupervisionRecord.Props,
-  > = $Osdk.Instance<PharmacistSupervisionRecord, OPTIONS, K>;
+    K extends keyof Isco3213CrosswalkEdge.Props = keyof Isco3213CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3213CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacistSupervisionRecord.Props = keyof PharmacistSupervisionRecord.Props,
+    K extends keyof Isco3213CrosswalkEdge.Props = keyof Isco3213CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PharmacistSupervisionRecord extends $ObjectTypeDefinition {
+export interface Isco3213CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PharmacistSupervisionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3213CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PharmacistSupervisionRecord.ObjectSet;
-    props: PharmacistSupervisionRecord.Props;
-    linksType: PharmacistSupervisionRecord.Links;
-    strictProps: PharmacistSupervisionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PharmacistSupervisionRecord';
-    description: 'An audit record of human pharmacist oversight over robot-proposed actions, including sign-offs for safety-critical dispensing.';
-    displayName: 'Pharmacist Supervision Record';
+    objectSet: Isco3213CrosswalkEdge.ObjectSet;
+    props: Isco3213CrosswalkEdge.Props;
+    linksType: Isco3213CrosswalkEdge.Links;
+    strictProps: Isco3213CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3213CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3213 concepts to external registries.';
+    displayName: 'ISCO-3213 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface PharmacistSupervisionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supervisedTasks: $ObjectMetadata.Link<DispensingTask, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3213ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface PharmacistSupervisionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface PharmacistSupervisionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PharmacistId'
+       *   display name: 'MappingRelation'
        */
-      pharmacistId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignOffGranted'
+       *   display name: 'OntologyVerificationState'
        */
-      signOffGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupervisedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      supervisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupervisedTaskId'
+       *   display name: 'TargetConceptCode'
        */
-      supervisedTaskId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupervisionNotes'
+       *   display name: 'TargetSchemeCode'
        */
-      supervisionNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PharmacistSupervisionRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PharmacistSupervisionRecord';
+    rid: 'ri.Isco3213CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PharmacistSupervisionRecord = {
+export const Isco3213CrosswalkEdge = {
   type: 'object',
-  apiName: 'PharmacistSupervisionRecord',
+  apiName: 'Isco3213CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PharmacistSupervisionRecord',
+    rid: 'ri.Isco3213CrosswalkEdge',
   },
-} satisfies PharmacistSupervisionRecord & { internalDoNotUseMetadata: { rid: string } } as PharmacistSupervisionRecord;
+} satisfies Isco3213CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3213CrosswalkEdge;
